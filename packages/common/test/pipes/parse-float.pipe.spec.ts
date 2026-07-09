@@ -48,6 +48,26 @@ describe('ParseFloatPipe', () => {
           target.transform('0xFF', {} as ArgumentMetadata),
         ).to.be.rejectedWith(CustomTestError);
       });
+      it('should throw an error for binary string', async () => {
+        return expect(
+          target.transform('0b101', {} as ArgumentMetadata),
+        ).to.be.rejectedWith(CustomTestError);
+      });
+      it('should throw an error for Infinity', async () => {
+        return expect(
+          target.transform('Infinity', {} as ArgumentMetadata),
+        ).to.be.rejectedWith(CustomTestError);
+      });
+      it('should throw an error for -Infinity', async () => {
+        return expect(
+          target.transform('-Infinity', {} as ArgumentMetadata),
+        ).to.be.rejectedWith(CustomTestError);
+      });
+      it('should throw an error for whitespace-padded input', async () => {
+        return expect(
+          target.transform(' 3.33', {} as ArgumentMetadata),
+        ).to.be.rejectedWith(CustomTestError);
+      });
     });
   });
 });
